@@ -46,12 +46,12 @@ class _DemoPageState extends State<DemoPage> {
     _detector?.stopListening();
     
     _detector = ShakeDetector.autoStart(
-      onPhoneShake: () {
+      onPhoneShake: (ShakeEvent event) {
         setState(() {
-          /*_lastShakeInfo = 'Shake detected:\n'
+          _lastShakeInfo = 'Shake detected:\n'
               'Direction: ${event.direction}\n'
               'Force: ${event.force.toStringAsFixed(2)}\n'
-              'Time: ${event.timestamp.toString()}';*/
+              'Time: ${event.timestamp.toString()}';
         });
       },
       minimumShakeCount: _minimumShakeCount,

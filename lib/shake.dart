@@ -40,7 +40,7 @@ class ShakeEvent {
 }
 
 /// Callback for phone shakes with detailed event information
-typedef PhoneShakeCallback = void Function();
+typedef PhoneShakeCallback = void Function(ShakeEvent event);
 
 /// ShakeDetector class for phone shake functionality
 class ShakeDetector {
@@ -161,7 +161,7 @@ class ShakeDetector {
             );
             
             // Call the main callback with shake event information
-            onPhoneShake();
+            onPhoneShake(shakeEvent);
           }
         }
       },
